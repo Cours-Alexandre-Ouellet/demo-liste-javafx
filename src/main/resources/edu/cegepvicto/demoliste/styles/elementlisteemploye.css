@@ -1,0 +1,8 @@
+.liste-employe-nom{
+    -fx-font-weight: bold;
+    -fx-text-decoration: underline;
+}
+
+.liste-employe-fonction {
+    -fx-font-style: italic;
+}

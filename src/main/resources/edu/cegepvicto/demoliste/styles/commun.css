@@ -1,0 +1,7 @@
+.titre-fenetre {
+    -fx-font-size:18pt;
+    -fx-font-color: #3333dd;
+}
+.etiquette-champ {
+    -fx-font-weight: bold;
+}

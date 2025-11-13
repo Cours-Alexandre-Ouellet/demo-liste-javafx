@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            stylesheets="@../styles/elementlisteemploye.css"
+            fx:controller="edu.cegepvicto.demoliste.elementliste.ElementListeEmployeController"
+            prefHeight="50" alignment="CENTER_LEFT"
+            styleClass="liste-employe-element">
+    <Label styleClass="liste-employe-nom" fx:id="listeEmployeNom" />
+    <Label styleClass="liste-employe-fonction" fx:id="listeEmployeFonction" />
+</VBox>
