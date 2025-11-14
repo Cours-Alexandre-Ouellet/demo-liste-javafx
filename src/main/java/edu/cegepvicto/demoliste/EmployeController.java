@@ -14,42 +14,74 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Affiche la vue pour gérer les employés
+ */
 public class EmployeController {
+    /**
+     * Liste tous les employés et permet leur sélection
+     */
     @FXML
     private ListView<Employe> listeAfficherEmployes;
 
+    /**
+     * Liste observable d'employés
+     */
     private ObservableList<Employe> employes;
 
+    /**
+     * Le champ pour renseigner le nom d'un employé
+     */
     @FXML
     private TextField nom;
 
+    /**
+     * Le champ pour renseigner le prénom d'un employé.
+     */
     @FXML
     private TextField prenom;
 
+    /**
+     * Le champ pour renseigner la fonction de travail d'un employé
+     */
     @FXML
     private TextField fonction;
 
+    /**
+     * Le champ pour renseigner la date de naissance d'un employé
+     */
     @FXML
     private TextField ddn;
 
+    /**
+     * Le champ pour renseigner la salaire annuel de naissance d'un employé
+     */
     @FXML
     private TextField salaire;
 
+    /**
+     * Initialise le contenu de la fenêtre
+     */
     @FXML
     private void initialize(){
+        // Création des employés
         List<Employe> fixturesEmployes = new ArrayList<>();
-        fixturesEmployes.add(new Employe("Bob", "Bobbidou", "Directeur", "../bob.png",
+        fixturesEmployes.add(new Employe("Bob", "Bobbidou", "Directeur",
                 LocalDate.of(1980, 5,16), 124471));
         fixturesEmployes.add(new Employe("Clara", "Lamontagne", "Gestionnaire de projet",
-                "../clara.png", LocalDate.of(1974, 11, 22), 107412));
+                 LocalDate.of(1974, 11, 22), 107412));
 
+        // Peuplement des listes
         employes = FXCollections.observableList(fixturesEmployes);
+
+        // Affectation de la factory pour créer les lignes
         listeAfficherEmployes.setCellFactory(param -> new ElementListeEmploye());
         listeAfficherEmployes.setItems(employes);
 
         // On sélectionne un employé à la fois
         listeAfficherEmployes.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
 
+        // Réaction à la sélection
         listeAfficherEmployes.getSelectionModel().getSelectedItems().addListener(
                 new ListChangeListener<Employe>() {
                     @Override
@@ -71,6 +103,10 @@ public class EmployeController {
         afficherInfoEmploye(employes.getFirst());
     }
 
+    /**
+     * Affiche les informations détaillées d'un employé
+     * @param employe l'employé à afficher. Si null, alors on réinitialise les champs
+     */
     private void afficherInfoEmploye(Employe employe)
     {
         if(employe == null) {
@@ -85,6 +121,9 @@ public class EmployeController {
         salaire.setText(String.format("%.2f", employe.getSalaire()));
     }
 
+    /**
+     * Efface toutes les données des employés
+     */
     private void effacerDonneesInfo(){
         nom.setText("");
         prenom.setText("");

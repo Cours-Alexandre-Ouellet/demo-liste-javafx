@@ -7,6 +7,9 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Démarre l'application de gestion des employés
+ */
 public class GestionEmployesApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {

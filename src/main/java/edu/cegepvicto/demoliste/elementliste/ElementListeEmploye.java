@@ -10,10 +10,19 @@ import javafx.scene.control.ListCell;
  */
 public class ElementListeEmploye extends ListCell<Employe> {
 
+    /**
+     * Référence au contrôleur qui gère l'interface de l'item de la liste
+     */
     private ElementListeEmployeController controleur;
 
+    /**
+     * Le noeud à la base de l'item de la liste
+     */
     private Node racine;
 
+    /**
+     * Construit une nouvelle ligne pour afficher un employé dans la liste
+     */
     public ElementListeEmploye() {
         super();
 
@@ -26,6 +35,11 @@ public class ElementListeEmploye extends ListCell<Employe> {
         }
     }
 
+    /**
+     * Met à jour la façon d'afficher une ligne de la liste
+     * @param employe l'employé à afficher dans l'item
+     * @param empty est-ce que l'item est vide
+     */
     public void updateItem(Employe employe, boolean empty) {
         super.updateItem(employe, empty);
         if (empty || employe == null) {
