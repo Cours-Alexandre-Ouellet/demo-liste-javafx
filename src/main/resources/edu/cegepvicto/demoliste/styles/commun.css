@@ -5,3 +5,7 @@
 .etiquette-champ {
     -fx-font-weight: bold;
 }
+.supprimer {
+    -fx-background-color: #aa3333;
+    -fx-text-fill: #eeeeee;
+}

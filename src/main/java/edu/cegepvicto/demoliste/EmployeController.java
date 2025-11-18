@@ -60,16 +60,21 @@ public class EmployeController {
     private TextField salaire;
 
     /**
+     * Employé sélectionné dans la liste
+     */
+    private Employe employeSelectionne;
+
+    /**
      * Initialise le contenu de la fenêtre
      */
     @FXML
-    private void initialize(){
+    private void initialize() {
         // Création des employés
         List<Employe> fixturesEmployes = new ArrayList<>();
         fixturesEmployes.add(new Employe("Bob", "Bobbidou", "Directeur",
-                LocalDate.of(1980, 5,16), 124471));
+                LocalDate.of(1980, 5, 16), 124471));
         fixturesEmployes.add(new Employe("Clara", "Lamontagne", "Gestionnaire de projet",
-                 LocalDate.of(1974, 11, 22), 107412));
+                LocalDate.of(1974, 11, 22), 107412));
 
         // Peuplement des listes
         employes = FXCollections.observableList(fixturesEmployes);
@@ -86,13 +91,12 @@ public class EmployeController {
                 new ListChangeListener<Employe>() {
                     @Override
                     public void onChanged(Change<? extends Employe> change) {
-                        while(change.next()) {
-                        if(change.wasAdded()) {
-                            afficherInfoEmploye(change.getAddedSubList().getFirst());
-                        }
-                        else if(change.wasRemoved()) {
-                            afficherInfoEmploye(null);
-                        }
+                        while (change.next()) {
+                            if (change.wasAdded()) {
+                                selectionnerEmploye(change.getAddedSubList().getFirst());
+                            } else if (change.wasRemoved()) {
+                                selectionnerEmploye(null);
+                            }
                         }
                     }
                 }
@@ -105,11 +109,11 @@ public class EmployeController {
 
     /**
      * Affiche les informations détaillées d'un employé
+     *
      * @param employe l'employé à afficher. Si null, alors on réinitialise les champs
      */
-    private void afficherInfoEmploye(Employe employe)
-    {
-        if(employe == null) {
+    private void afficherInfoEmploye(Employe employe) {
+        if (employe == null) {
             effacerDonneesInfo();
             return;
         }
@@ -124,11 +128,39 @@ public class EmployeController {
     /**
      * Efface toutes les données des employés
      */
-    private void effacerDonneesInfo(){
+    private void effacerDonneesInfo() {
         nom.setText("");
         prenom.setText("");
         fonction.setText("");
         ddn.setText("");
         salaire.setText("");
+    }
+
+    private void selectionnerEmploye(Employe employe){
+        effacerDonneesInfo();
+        employeSelectionne = employe;
+        afficherInfoEmploye(employeSelectionne);
+    }
+
+    /**
+     * Ajoute un nouvel employé
+     */
+    @FXML
+    private void ajouterEmploye() {
+        Employe nouvelEmploye = new Employe("", "", "À indiquer", LocalDate.now(), 0.0f);
+        employes.add(nouvelEmploye);
+
+        listeAfficherEmployes.getSelectionModel().selectLast();
+    }
+
+    /**
+     * Supprime l'employé sélectionné
+     */
+    @FXML
+    private void supprimerEmploye() {
+        if (employeSelectionne != null) {
+            employes.remove(employeSelectionne);
+            listeAfficherEmployes.getSelectionModel().selectFirst();
+        }
     }
 }

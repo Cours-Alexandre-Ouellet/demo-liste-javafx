@@ -2,14 +2,18 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.control.Button?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.control.TextField?>
 
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Button?>
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             stylesheets="@styles/commun.css"
             fx:controller="edu.cegepvicto.demoliste.EmployeController">
@@ -17,32 +21,45 @@
         <Insets left="10" right="10"/>
     </padding>
     <top>
-        <Label styleClass="titre-fenetre">Afficher les profils des personnes employées</Label>
+        <MenuBar>
+            <Menu text="Employés">
+                <MenuItem onAction="#ajouterEmploye" text="Ajouter un employé"/>
+            </Menu>
+        </MenuBar>
     </top>
     <left>
         <ListView fx:id="listeAfficherEmployes"/>
     </left>
     <center>
-        <GridPane hgap="15" vgap="10">
+        <VBox>
             <padding>
                 <Insets left="20"/>
             </padding>
-            <Label styleClass="etiquette-champ" GridPane.columnIndex="0" GridPane.rowIndex="0">Nom</Label>
-            <TextField fx:id="nom" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label styleClass="titre-fenetre">Afficher les profils des personnes employées</Label>
+            <GridPane hgap="15" vgap="10">
 
-            <Label styleClass="etiquette-champ" GridPane.columnIndex="2" GridPane.rowIndex="0">Prénom</Label>
-            <TextField fx:id="prenom" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                <Label styleClass="etiquette-champ" GridPane.columnIndex="0" GridPane.rowIndex="0">Nom</Label>
+                <TextField fx:id="nom" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
-            <Label styleClass="etiquette-champ" GridPane.columnIndex="0" GridPane.rowIndex="1">Fonction</Label>
-            <TextField fx:id="fonction" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label styleClass="etiquette-champ" GridPane.columnIndex="2" GridPane.rowIndex="0">Prénom</Label>
+                <TextField fx:id="prenom" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
 
-            <Label styleClass="etiquette-champ" GridPane.columnIndex="2" GridPane.rowIndex="1">Salaire</Label>
-            <TextField fx:id="salaire" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                <Label styleClass="etiquette-champ" GridPane.columnIndex="0" GridPane.rowIndex="1">Fonction</Label>
+                <TextField fx:id="fonction" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
-            <Label styleClass="etiquette-champ" GridPane.columnIndex="0" GridPane.rowIndex="2">Date de naissance</Label>
-            <TextField fx:id="ddn" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label styleClass="etiquette-champ" GridPane.columnIndex="2" GridPane.rowIndex="1">Salaire</Label>
+                <TextField fx:id="salaire" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
 
+                <Label styleClass="etiquette-champ" GridPane.columnIndex="0" GridPane.rowIndex="2">Date de naissance
+                </Label>
+                <TextField fx:id="ddn" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
 
-        </GridPane>
+                <HBox GridPane.rowIndex="3" GridPane.columnIndex="0" GridPane.columnSpan="4" alignment="CENTER_RIGHT">
+                    <Button onAction="#supprimerEmploye" alignment="CENTER_RIGHT" styleClass="supprimer">Supprimer</Button>
+                </HBox>
+
+            </GridPane>
+        </VBox>
+
     </center>
 </BorderPane>
