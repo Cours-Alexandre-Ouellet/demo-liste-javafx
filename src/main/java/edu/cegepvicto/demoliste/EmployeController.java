@@ -104,7 +104,6 @@ public class EmployeController {
 
         // Sélection par défaut de la première personne
         listeAfficherEmployes.getSelectionModel().selectFirst();
-        afficherInfoEmploye(employes.getFirst());
     }
 
     /**
@@ -136,7 +135,16 @@ public class EmployeController {
         salaire.setText("");
     }
 
+    /**
+     * Sélectionne un nouvel employé à afficher
+     * @param employe l'employé sélectionné
+     */
     private void selectionnerEmploye(Employe employe){
+
+        if(employeSelectionne == employe) {
+            return;
+        }
+
         effacerDonneesInfo();
         employeSelectionne = employe;
         afficherInfoEmploye(employeSelectionne);
